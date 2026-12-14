@@ -1,0 +1,120 @@
+{
+  "collection": {
+    "title": "把回忆放给你听",
+    "subtitle": "25th Birthday Private Vinyl & Memory Archive",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-14"
+  },
+  "items": [
+    {
+      "id": "01",
+      "title": "今天，我们领证啦",
+      "song": "今天你要嫁给我",
+      "artist": "陶喆、蔡依林",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "02",
+      "title": "我的漂亮新娘",
+      "song": "小幸运",
+      "artist": "田馥甄",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "03",
+      "title": "老婆向我求婚了",
+      "song": "有点甜",
+      "artist": "汪苏泷、By2",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "04",
+      "title": "小宝的专属摄影师",
+      "song": "给你一瓶魔法药水",
+      "artist": "告五人",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "05",
+      "title": "山里有个快乐小孩",
+      "song": "小美满",
+      "artist": "周深",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "06",
+      "title": "天竺山的快乐小分队",
+      "song": "好想好想",
+      "artist": "古巨基",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "07",
+      "title": "向着雪山出发",
+      "song": "星晴",
+      "artist": "周杰伦",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "08",
+      "title": "两个没电的冒险家",
+      "song": "陪你度过漫长岁月",
+      "artist": "陈奕迅",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "09",
+      "title": "有你在，哪里都好玩",
+      "song": "快乐崇拜",
+      "artist": "潘玮柏、张韶涵",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "redirect",
+      "enabled": true
+    },
+    {
+      "id": "10",
+      "title": "亲亲宝贝，25岁快乐",
+      "song": "老公的专属生日祝福",
+      "artist": "老公",
+      "musicUrl": null,
+      "videoUrl": null,
+      "musicMode": "redirect",
+      "videoMode": "page",
+      "enabled": true
+    }
+  ]
+}

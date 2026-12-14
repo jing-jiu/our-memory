@@ -1,0 +1,22 @@
+# Local environment & credentials (never commit)
+.env
+.env.*
+*.token
+*.key
+*.pem
+
+# Generated local deployment artifacts
+qrcodes/
+*.zip
+DEPLOYMENT_REPORT.md
+NFC_URLS.txt
+VIDEO_URLS.txt
+URL_MAPPING.csv
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
