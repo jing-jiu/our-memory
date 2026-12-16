@@ -52,11 +52,11 @@
     var isStorybook = mode === "page";
     var lead = document.createElement("p");
     lead.className = "status-lead";
-    lead.textContent = isStorybook ? "正在翻开你的生日故事书…" : "正在为你打开这段回忆…";
+    lead.textContent = isStorybook ? "正在翻开我们的生日故事书…" : "正在为你放起这段回忆…";
 
     var note = document.createElement("p");
     note.className = "status-note";
-    note.textContent = "若页面没有自动跳转，请点击下方按钮手动打开。";
+    note.textContent = "若页面没有自动跳转，请轻触下方按钮手动打开。";
 
     var wrap = document.createElement("div");
     wrap.className = "action-wrap";
@@ -65,7 +65,7 @@
     btn.className = "btn-primary";
     btn.href = url;
     btn.rel = "noopener noreferrer";
-    btn.textContent = isStorybook ? "立即翻开故事书" : "立即打开";
+    btn.textContent = isStorybook ? "翻开生日故事书" : "立即打开这段回忆";
 
     wrap.appendChild(btn);
     panel.appendChild(lead);
@@ -76,7 +76,7 @@
       try {
         window.location.assign(url);
       } catch (_) {
-        // Fallback remains the manual button above.
+        // Manual button above remains available.
       }
     }, 900);
   }
@@ -86,11 +86,11 @@
 
     var lead = document.createElement("p");
     lead.className = "status-lead";
-    lead.textContent = kind === "audio" ? "点击下方播放这段声音" : "点击下方播放这段影像";
+    lead.textContent = kind === "audio" ? "轻触播放这段专属声音" : "轻触播放这段珍藏影像";
 
     var note = document.createElement("p");
     note.className = "status-note";
-    note.textContent = "手机浏览器默认限制有声自动播放，请轻触播放按钮。";
+    note.textContent = "手机浏览器默认限制有声自动播放，请点击下方按钮开始播放。";
 
     var mediaBox = document.createElement("div");
     mediaBox.className = "media-box";
@@ -120,7 +120,7 @@
     var playBtn = document.createElement("button");
     playBtn.type = "button";
     playBtn.className = "btn-primary";
-    playBtn.textContent = kind === "audio" ? "播放回忆" : "开始播放";
+    playBtn.textContent = kind === "audio" ? "播放这段 BGM" : "开始播放影像";
     playBtn.addEventListener("click", function () {
       var p = mediaEl.play();
       if (p && typeof p.catch === "function") {
@@ -148,12 +148,13 @@
   function hydrateEntry() {
     var root = document.body;
     var itemId = root.getAttribute("data-id");
-    var entryType = root.getAttribute("data-type"); // "music" | "video"
+    var entryType = root.getAttribute("data-type");
     if (!itemId || !entryType) return;
 
     var panel = document.getElementById("state-panel");
     var titleEl = document.getElementById("card-title");
     var songEl = document.getElementById("card-song");
+    var artistEl = document.getElementById("card-artist");
     var vinylEl = document.getElementById("vinyl-svg");
     if (!panel) return;
 
@@ -183,15 +184,10 @@
           titleEl.textContent = escapeText(item.title);
         }
         if (songEl && item.song) {
-          clearEl(songEl);
-          songEl.appendChild(document.createTextNode(escapeText(item.song)));
-          if (item.artist) {
-            var sep = document.createElement("span");
-            sep.className = "sep";
-            sep.textContent = "·";
-            songEl.appendChild(sep);
-            songEl.appendChild(document.createTextNode(escapeText(item.artist)));
-          }
+          songEl.textContent = "《" + escapeText(item.song) + "》";
+        }
+        if (artistEl && item.artist) {
+          artistEl.textContent = escapeText(item.artist);
         }
 
         var rawUrl = entryType === "music" ? item.musicUrl : item.videoUrl;
