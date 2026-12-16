@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate 1:1 V4 audio cards (music/01..10), creative 8mm cinema video pages (video/01..09),
-and gilded burgundy-linen storybook page (video/10), plus index.html."""
+"""Generate 1:1 V4 audio cards (music/01..10) and 1:1 vintage-paper video pages
+(video/01..10) with self-hosted slender handwritten artistic typography, plus index.html."""
 
 from __future__ import annotations
 
@@ -42,6 +42,50 @@ BURGUNDY_VINYL_SVG = """<svg id="vinyl-svg" class="vinyl-svg" viewBox="0 0 180 1
   <circle cx="90" cy="90" r="4.5" fill="#5F0F21"/>
 </svg>"""
 
+BLACK_VINYL_SVG = """<svg id="vinyl-svg" class="v-black-vinyl-svg" viewBox="0 0 180 180" aria-hidden="true">
+  <defs>
+    <radialGradient id="blackVinylGrad" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#4A4441"/>
+      <stop offset="32%" stop-color="#25211F"/>
+      <stop offset="76%" stop-color="#141110"/>
+      <stop offset="100%" stop-color="#0C0A09"/>
+    </radialGradient>
+  </defs>
+  <circle cx="90" cy="90" r="85" fill="url(#blackVinylGrad)"/>
+  <circle cx="90" cy="90" r="79" fill="none" stroke="rgba(255,240,230,0.11)" stroke-width="0.9"/>
+  <circle cx="90" cy="90" r="71" fill="none" stroke="rgba(255,240,230,0.08)" stroke-width="0.8"/>
+  <circle cx="90" cy="90" r="63" fill="none" stroke="rgba(255,240,230,0.11)" stroke-width="0.8"/>
+  <circle cx="90" cy="90" r="55" fill="none" stroke="rgba(255,240,230,0.08)" stroke-width="0.8"/>
+  <circle cx="90" cy="90" r="47" fill="none" stroke="rgba(255,240,230,0.11)" stroke-width="0.8"/>
+  <path d="M 33 50 A 68 68 0 0 1 75 23" fill="none" stroke="rgba(255,246,238,0.26)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M 148 128 A 68 68 0 0 1 106 157" fill="none" stroke="rgba(255,246,238,0.18)" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="90" cy="90" r="33" fill="#F2C6B7" stroke="#D9A08E" stroke-width="1.4"/>
+  <path d="M90,82 C85,75 76,78 78,86 C80,93 90,101 90,101 C90,101 100,93 102,86 C104,78 95,75 90,82 Z" fill="none" stroke="#6E1E1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+
+BRAND_SWOOSH_SVG = """<svg class="v-brand-swoosh" viewBox="0 0 210 34" aria-hidden="true">
+  <path d="M18,28 C66,18 122,12 162,14 C166,14 166,19 162,21 C158,23 166,25 174,19" fill="none" stroke="#A63434" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M182,11 C177,4 169,8 171,15 C173,21 182,27 182,27 C182,27 192,19 194,13 C196,7 187,4 182,11 Z" fill="none" stroke="#A63434" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+
+CURVE_UNDERLINE_SVG = """<svg class="v-curve-underline" viewBox="0 0 160 14" aria-hidden="true">
+  <path d="M12,11 C54,3 108,2 148,7" fill="none" stroke="#B04842" stroke-width="1.25" stroke-linecap="round" opacity="0.78"/>
+</svg>"""
+
+BGM_HEART_FLOURISH_SVG = """<svg class="v-bgm-flourish" viewBox="0 0 92 48" aria-hidden="true">
+  <path d="M6,43 C24,33 38,27 48,26 C53,26 52,31 46,33 C42,34 49,37 59,30 C68,24 78,20 89,19" fill="none" stroke="#A84A42" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M67,13 C63,6 55,9 57,16 C59,22 67,27 67,27 C67,27 76,20 77,14 C78,8 71,6 67,13 Z" fill="none" stroke="#A84A42" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+
+LOCATION_PIN_SVG = """<svg class="v-pin-svg" viewBox="0 0 20 24" aria-hidden="true">
+  <path d="M10,2 C5.8,2 2.5,5.3 2.5,9.4 C2.5,14.6 10,22 10,22 C10,22 17.5,14.6 17.5,9.4 C17.5,5.3 14.2,2 10,2 Z" fill="#8C5340"/>
+  <circle cx="10" cy="9.2" r="2.7" fill="#F8EFE3"/>
+</svg>"""
+
+FOOTER_HEART_SVG = """<svg class="v-footer-heart" viewBox="0 0 24 22" aria-hidden="true">
+  <path d="M12,8 C9,3 3,5 4,10 C5,14 12,19 12,19 C12,19 19,14 20,10 C21,5 15,3 12,8 Z" fill="none" stroke="#852828" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+
 WAVEFORM_SVG = """<svg class="waveform-svg" viewBox="0 0 160 20" aria-hidden="true">
   <line x1="6" y1="10" x2="48" y2="10" stroke="#84182F" stroke-width="1" opacity="0.5"/>
   <line x1="112" y1="10" x2="154" y2="10" stroke="#84182F" stroke-width="1" opacity="0.5"/>
@@ -56,18 +100,15 @@ WAVEFORM_SVG = """<svg class="waveform-svg" viewBox="0 0 160 20" aria-hidden="tr
   <rect x="104" y="8" width="2" height="4" rx="1" fill="#84182F"/>
 </svg>"""
 
-LEADER_RING_SVG = """<svg class="leader-ring" viewBox="0 0 80 80" aria-hidden="true">
-  <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(243,217,160,0.5)" stroke-width="1.2"/>
-  <circle cx="40" cy="40" r="24" fill="none" stroke="rgba(243,217,160,0.32)" stroke-width="1" stroke-dasharray="3 3"/>
-  <line x1="40" y1="4" x2="40" y2="76" stroke="rgba(243,217,160,0.28)" stroke-width="0.9"/>
-  <line x1="4" y1="40" x2="76" y2="40" stroke="rgba(243,217,160,0.28)" stroke-width="0.9"/>
-  <line class="leader-sweep" x1="40" y1="40" x2="40" y2="8" stroke="#F3D9A0" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="36,33 48,40 36,47" fill="#F3D9A0"/>
-</svg>"""
 
-
-def make_nfc_wax_seal(track_id: str) -> str:
+def make_wax_seal(kind: str, track_id: str) -> str:
     sub = "生日祝福" if track_id == "10" else "音乐记忆"
+    inner = f"""<path d="M37 26 A8 8 0 0 1 37 38" fill="none" stroke="#FFF4F0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M42 23 A12 12 0 0 1 42 41" fill="none" stroke="#FFF4F0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M47 20 A16 16 0 0 1 47 44" fill="none" stroke="#FFF4F0" stroke-width="2" stroke-linecap="round"/>
+  <text x="46" y="55" text-anchor="middle" fill="#FFF4F0" font-size="9" font-weight="700" letter-spacing="1.4" font-family="Georgia, serif">NFC</text>
+  <text x="46" y="66" text-anchor="middle" fill="#FFE6E0" font-size="8" letter-spacing="0.8" font-family="sans-serif">{sub}</text>"""
+
     return f"""<svg class="wax-seal-svg" viewBox="0 0 92 98" aria-hidden="true">
   <defs>
     <radialGradient id="waxGrad" cx="34%" cy="28%" r="70%">
@@ -81,11 +122,7 @@ def make_nfc_wax_seal(track_id: str) -> str:
   <polygon points="62,58 86,80 76,80 74,89 55,66" fill="#9E253E"/>
   <path d="M46,6 C54,5 61,10 68,13 C75,17 82,24 83,32 C85,40 83,48 81,55 C78,63 73,71 65,75 C58,79 50,81 42,80 C34,79 26,77 20,71 C14,65 9,57 8,48 C7,40 9,31 13,24 C17,17 24,12 32,9 C37,7 41,6 46,6 Z" fill="url(#waxGrad)"/>
   <circle cx="46" cy="43" r="28" fill="none" stroke="rgba(255,236,232,0.38)" stroke-width="1.4"/>
-  <path d="M37 26 A8 8 0 0 1 37 38" fill="none" stroke="#FFF4F0" stroke-width="2" stroke-linecap="round"/>
-  <path d="M42 23 A12 12 0 0 1 42 41" fill="none" stroke="#FFF4F0" stroke-width="2" stroke-linecap="round"/>
-  <path d="M47 20 A16 16 0 0 1 47 44" fill="none" stroke="#FFF4F0" stroke-width="2" stroke-linecap="round"/>
-  <text x="46" y="55" text-anchor="middle" fill="#FFF4F0" font-size="9" font-weight="700" letter-spacing="1.4" font-family="Georgia, serif">NFC</text>
-  <text x="46" y="66" text-anchor="middle" fill="#FFE6E0" font-size="8" letter-spacing="0.8" font-family="sans-serif">{sub}</text>
+  {inner}
 </svg>"""
 
 
@@ -101,7 +138,7 @@ def render_audio_html(item: dict, collection_title: str) -> str:
         if tid == "10"
         else f"把这首《{song}》和这一刻的心动，一起封存进我们的专属音乐收藏卡里 ♡"
     )
-    alt_text = "去翻开生日故事书" if tid == "10" else "去私人放映厅看影像"
+    alt_text = "翻开生日故事书" if tid == "10" else "切换至视频页"
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -117,20 +154,20 @@ def render_audio_html(item: dict, collection_title: str) -> str:
   <main class="audio-card-frame" aria-label="音乐收藏卡 TRACK {tid}">
     <div class="brand-bar">OUR MUSIC MEMORY</div>
 
-    <div class="audio-top-row">
+    <div class="card-top-row">
       <div class="washi-tag">
         {PAPERCLIP_SVG}
         <span>TRACK {tid}</span>
       </div>
       <div class="wax-seal-wrap">
-        {make_nfc_wax_seal(tid)}
+        {make_wax_seal("music", tid)}
       </div>
     </div>
 
     <section class="audio-letter-zone">
       {HEARTS_SVG}
       <div class="letter-title-wrap">
-        <h1 id="card-title" class="audio-card-title">{title}</h1>
+        <h1 id="card-title" class="hand-art-title">{title}</h1>
       </div>
       <p class="audio-letter-copy">{letter_note}</p>
       <div class="mini-polaroid" aria-hidden="true">
@@ -179,7 +216,7 @@ def render_audio_html(item: dict, collection_title: str) -> str:
     </section>
 
     <footer class="audio-bottom-spacer">
-      <nav class="audio-footer-pill">
+      <nav class="footer-pill">
         <a href="../../">全部目录</a>
         <span>·</span>
         <a href="../../video/{tid}/">{alt_text}</a>
@@ -192,12 +229,28 @@ def render_audio_html(item: dict, collection_title: str) -> str:
 """
 
 
-def render_video_cinema_html(item: dict, collection_title: str) -> str:
+def render_video_html(item: dict, collection_title: str) -> str:
     tid = html.escape(item["id"])
+    idx = int(item["id"])
+    prev_id = f"{10 if idx == 1 else idx - 1:02d}"
+    next_id = f"{1 if idx == 10 else idx + 1:02d}"
+
     title = html.escape(item["title"])
     song = html.escape(item["song"])
-    artist = html.escape(item["artist"])
     col_title = html.escape(collection_title)
+
+    tag_text = "STORY 10" if tid == "10" else f"VIDEO {tid}"
+    quote_l1 = "二十五岁的这一刻，" if tid == "10" else "有些风景会慢慢模糊，"
+    quote_l2 = (
+        "把所有温柔与偏爱，都写进给你的故事里。"
+        if tid == "10"
+        else "但和你一起走过的路，我一直记得。"
+    )
+    fallback_note = (
+        "25岁专属交互式生日故事书正在装订中。"
+        if tid == "10"
+        else "准备好后，轻触播放即可重温这一刻。"
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -206,90 +259,86 @@ def render_video_cinema_html(item: dict, collection_title: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="our-memory-root" content="../../">
-  <title>REEL {tid} · {title} | 私人微影院</title>
+  <title>{tag_text} · {title} | {col_title}</title>
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
-<body class="theme-video" data-id="{tid}" data-type="video">
-  <main class="cinema-shell" aria-label="私人放映厅 REEL {tid}">
-    <header class="cinema-header">
-      <div class="cinema-reel-code">
-        <span class="rec-dot" aria-hidden="true"></span>
-        <span>REEL {tid} · 8MM PRIVATE CINEMA</span>
+<body class="theme-video" data-id="{tid}" data-type="video" data-song-plain="true">
+  <main class="video-card-frame" aria-label="影像页面 {tag_text}">
+    <header class="v-brand-header">
+      <div class="v-brand-tilt">
+        <p class="v-brand-script">{col_title}</p>
+        {BRAND_SWOOSH_SVG}
       </div>
-      <h1 id="card-title" class="cinema-title">{title}</h1>
-      <p class="cinema-subtitle">OUR MUSIC MEMORY · 双人专属放映厅</p>
+      <div class="v-headline-row">
+        <span class="v-hairline v-hairline-l" aria-hidden="true"></span>
+        <span class="v-star" aria-hidden="true">✦</span>
+        <h1 class="v-headline-script">这一刻，值得再看一次</h1>
+        <span class="v-star" aria-hidden="true">✦</span>
+        <span class="v-hairline v-hairline-r" aria-hidden="true"></span>
+      </div>
     </header>
 
-    <section class="projector-screen" aria-hidden="true">
-      {LEADER_RING_SVG}
-      <p class="screen-caption">FILM LEADER · 24FPS · REEL {tid}</p>
+    <section class="v-player-stage">
+      <div id="state-panel" class="v-viewport" aria-live="polite">
+        <div class="v-play-ring" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 20,12 8,19"/></svg>
+        </div>
+        <p class="status-lead">这段回忆正在准备中。</p>
+        <p class="status-note">{fallback_note}</p>
+      </div>
     </section>
 
-    <article class="cinema-stub">
-      <div class="cinema-stub-top">
-        <span>ADMIT TWO · 仅限你与我</span>
-        <span>SEAT 05 · 20</span>
+    <div class="v-location-row">
+      <span class="v-hairline v-hairline-l" aria-hidden="true"></span>
+      <span class="v-location-pill">
+        {LOCATION_PIN_SVG}
+        <span id="card-title">{title}</span>
+      </span>
+      <span class="v-hairline v-hairline-r" aria-hidden="true"></span>
+    </div>
+
+    <section class="v-quote-block">
+      <p class="v-quote-script">{quote_l1}<br>{quote_l2}</p>
+      {CURVE_UNDERLINE_SVG}
+    </section>
+
+    <section class="v-bgm-section" aria-label="这一刻的背景音乐">
+      <span class="v-float-note v-float-note-1" aria-hidden="true">♬</span>
+      <span class="v-float-note v-float-note-2" aria-hidden="true">♪</span>
+      <a class="v-bgm-link" href="../../music/{tid}/" aria-label="前往音乐卡：{song}">
+        <div class="v-vinyl-wrap">
+          {BLACK_VINYL_SVG}
+        </div>
+        <div class="v-bgm-strip">
+          <div class="v-bgm-meta">
+            <span class="v-bgm-kicker">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13" stroke="#7E1D21" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#7E1D21"/><circle cx="18" cy="16" r="3" fill="#7E1D21"/></svg>
+              <span>这一刻的背景音乐</span>
+            </span>
+            <p id="card-song" class="v-bgm-song">{song}</p>
+          </div>
+          {BGM_HEART_FLOURISH_SVG}
+        </div>
+      </a>
+    </section>
+
+    <footer class="v-footer-zone">
+      <div class="v-heart-divider" aria-hidden="true">
+        <span class="v-hairline v-hairline-l"></span>
+        <i class="v-dot"></i>
+        {FOOTER_HEART_SVG}
+        <i class="v-dot"></i>
+        <span class="v-hairline v-hairline-r"></span>
       </div>
-
-      <p class="cinema-stub-bgm">
-        配乐：<strong id="card-song">《{song}》</strong> · <span id="card-artist">{artist}</span>
-      </p>
-
-      <section id="state-panel" class="stamp-status-box" aria-live="polite">
-        <p class="status-lead">这段回忆正在准备中。</p>
-        <p class="status-note">胶片正在暗房显影中，敬请期待开映。</p>
-      </section>
-    </article>
-
-    <footer class="cinema-footer">
-      <a href="../../">全部 10 卷目录</a>
-      <span>·</span>
-      <a href="../../music/{tid}/">返回音乐收藏卡</a>
-    </footer>
-  </main>
-  <script src="../../assets/player.js" defer></script>
-</body>
-</html>
-"""
-
-
-def render_storybook_html(item: dict, collection_title: str) -> str:
-    tid = html.escape(item["id"])
-    title = html.escape(item["title"])
-    song = html.escape(item["song"])
-    artist = html.escape(item["artist"])
-    col_title = html.escape(collection_title)
-
-    return f"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="our-memory-root" content="../../">
-  <title>CHAPTER {tid} · 25岁生日故事书 | {col_title}</title>
-  <link rel="stylesheet" href="../../assets/style.css">
-</head>
-<body class="theme-storybook" data-id="{tid}" data-type="video">
-  <main class="book-shell">
-    <article class="book-cover" aria-label="25岁生日故事书扉页">
-      <div class="book-ribbon" aria-hidden="true"></div>
-      <p class="book-kicker">CHAPTER 10 · 25TH BIRTHDAY EDITION</p>
-      <h1 id="card-title" class="book-title">{title}</h1>
-      <p class="book-sub">
-        <span id="card-song">《{song}》</span> · <span id="card-artist">{artist}</span>
-      </p>
-
-      <section id="state-panel" class="book-exlibris" aria-live="polite">
-        <p class="status-lead">这段回忆正在准备中。</p>
-        <p class="status-note">25岁专属交互式生日故事书正在装订中。</p>
-      </section>
-    </article>
-
-    <footer class="cinema-footer">
-      <a href="../../">全部目录</a>
-      <span>·</span>
-      <a href="../../music/{tid}/">去听老公的专属生日祝福</a>
+      <p class="v-footer-script">愿每一次重温，都像再次相遇。</p>
+      {CURVE_UNDERLINE_SVG}
+      <nav class="v-episode-nav" aria-label="回忆切换">
+        <a href="../{prev_id}/">‹ 上一段</a>
+        <span aria-hidden="true">·</span>
+        <a href="../../">全部回忆</a>
+        <span aria-hidden="true">·</span>
+        <a href="../{next_id}/">下一段 ›</a>
+      </nav>
     </footer>
   </main>
   <script src="../../assets/player.js" defer></script>
@@ -301,15 +350,14 @@ def render_storybook_html(item: dict, collection_title: str) -> str:
 def render_home_html(data: dict) -> str:
     col = data.get("collection", {})
     col_title = html.escape(col.get("title", "把回忆放给你听"))
-    col_sub = html.escape(col.get("subtitle", "25th Birthday Private Vinyl & Cinema Archive"))
+    col_sub = html.escape(col.get("subtitle", "25th Birthday Private Vinyl & Video Archive"))
     rows = []
     for item in data["items"]:
         tid = html.escape(item["id"])
         title = html.escape(item["title"])
         song = html.escape(item["song"])
         artist = html.escape(item["artist"])
-        video_chip = "✦ 故事书" if tid == "10" else "▶ 放映厅"
-        video_cls = " is-book" if tid == "10" else " is-cinema"
+        video_chip = "✦ 故事书" if tid == "10" else "▶ 视频页"
         rows.append(
             f"""      <li class="track-row">
         <span class="track-badge">TRACK {tid}</span>
@@ -319,7 +367,7 @@ def render_home_html(data: dict) -> str:
         </div>
         <div class="track-links">
           <a class="entry-chip" href="./music/{tid}/">♫ 音乐卡</a>
-          <a class="entry-chip{video_cls}" href="./video/{tid}/">{video_chip}</a>
+          <a class="entry-chip is-video" href="./video/{tid}/">{video_chip}</a>
         </div>
       </li>"""
         )
@@ -332,7 +380,7 @@ def render_home_html(data: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="our-memory-root" content="./">
-  <title>{col_title} · 私人音乐与影院收藏目录</title>
+  <title>{col_title} · 私人音乐与影像收藏目录</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body class="theme-archive">
@@ -349,7 +397,7 @@ def render_home_html(data: dict) -> str:
 {rows_html}
     </ol>
 
-    <p class="archive-footnote">10 张实体收藏卡 · ♫ 音乐卡（1:1 实体复刻）· ▶ 私人 8mm 放映厅 · ✦ 25 岁故事书</p>
+    <p class="archive-footnote">10 张实体收藏卡 · 20 个永久访问入口 · 亲亲宝贝 25 岁快乐 ♡</p>
   </main>
 </body>
 </html>
@@ -372,15 +420,10 @@ def main() -> None:
 
         video_dir = ROOT / "video" / tid
         video_dir.mkdir(parents=True, exist_ok=True)
-        video_html = (
-            render_storybook_html(item, col_title)
-            if tid == "10"
-            else render_video_cinema_html(item, col_title)
-        )
-        (video_dir / "index.html").write_text(video_html, encoding="utf-8")
+        (video_dir / "index.html").write_text(render_video_html(item, col_title), encoding="utf-8")
         count += 1
 
-    print(f"[build] Generated 1:1 V4 audio cards, 8mm cinema video pages, and Track 10 storybook ({count} entries).")
+    print(f"[build] Generated V4 audio cards & 1:1 vintage-paper video pages ({count} entries).")
 
 
 if __name__ == "__main__":
