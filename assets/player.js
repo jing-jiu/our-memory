@@ -39,24 +39,30 @@
 
     var note = document.createElement("p");
     note.className = "status-note";
-    note.textContent = subtitle || "当一切准备就绪，轻轻一扫就会为你响起。";
+    note.textContent = subtitle || "准备好后，轻轻一扫即刻响起。";
 
     panel.appendChild(lead);
     panel.appendChild(note);
   }
 
-  function renderRedirect(panel, url, mode, vinylEl) {
+  function renderRedirect(panel, url, mode, entryType, vinylEl) {
     clearEl(panel);
     if (vinylEl) vinylEl.classList.add("is-spinning");
 
     var isStorybook = mode === "page";
+    var isVideo = entryType === "video" && !isStorybook;
+
     var lead = document.createElement("p");
     lead.className = "status-lead";
-    lead.textContent = isStorybook ? "正在翻开我们的生日故事书…" : "正在为你放起这段回忆…";
+    lead.textContent = isStorybook
+      ? "正在翻开生日故事书…"
+      : isVideo
+        ? "放映厅已亮灯，即将开映…"
+        : "正在放起这段回忆…";
 
     var note = document.createElement("p");
     note.className = "status-note";
-    note.textContent = "若页面没有自动跳转，请轻触下方按钮手动打开。";
+    note.textContent = "若未自动跳转，轻触下方按钮打开。";
 
     var wrap = document.createElement("div");
     wrap.className = "action-wrap";
@@ -65,7 +71,11 @@
     btn.className = "btn-primary";
     btn.href = url;
     btn.rel = "noopener noreferrer";
-    btn.textContent = isStorybook ? "翻开生日故事书" : "立即打开这段回忆";
+    btn.textContent = isStorybook
+      ? "翻开生日故事书"
+      : isVideo
+        ? "进入放映厅"
+        : "立即收听";
 
     wrap.appendChild(btn);
     panel.appendChild(lead);
@@ -76,21 +86,22 @@
       try {
         window.location.assign(url);
       } catch (_) {
-        // Manual button above remains available.
+        // Fallback manual button remains above.
       }
     }, 900);
   }
 
-  function renderMediaPlayer(panel, url, kind, vinylEl) {
+  function renderMediaPlayer(panel, url, kind, vinylEl, ticketStubEl) {
     clearEl(panel);
+    if (ticketStubEl) ticketStubEl.classList.add("is-media-expanded");
 
     var lead = document.createElement("p");
     lead.className = "status-lead";
-    lead.textContent = kind === "audio" ? "轻触播放这段专属声音" : "轻触播放这段珍藏影像";
+    lead.textContent = kind === "audio" ? "轻触播放这段专属声音" : "轻触播放这段胶片影像";
 
     var note = document.createElement("p");
     note.className = "status-note";
-    note.textContent = "手机浏览器默认限制有声自动播放，请点击下方按钮开始播放。";
+    note.textContent = "手机端需手动轻触播放按钮。";
 
     var mediaBox = document.createElement("div");
     mediaBox.className = "media-box";
@@ -120,7 +131,7 @@
     var playBtn = document.createElement("button");
     playBtn.type = "button";
     playBtn.className = "btn-primary";
-    playBtn.textContent = kind === "audio" ? "播放这段 BGM" : "开始播放影像";
+    playBtn.textContent = kind === "audio" ? "播放这段 BGM" : "开始放映";
     playBtn.addEventListener("click", function () {
       var p = mediaEl.play();
       if (p && typeof p.catch === "function") {
@@ -156,6 +167,7 @@
     var songEl = document.getElementById("card-song");
     var artistEl = document.getElementById("card-artist");
     var vinylEl = document.getElementById("vinyl-svg");
+    var ticketStubEl = document.getElementById("ticket-stub");
     if (!panel) return;
 
     var configUrl = getRootPrefix() + "links.json?v=" + Date.now();
@@ -197,16 +209,18 @@
           var customHint =
             entryType === "video" && item.id === "10"
               ? "25岁专属交互式生日故事书正在装订中。"
-              : "当一切准备就绪，轻轻一扫就会为你响起。";
+              : entryType === "video"
+                ? "胶片正在暗房显影中，敬请期待开映。"
+                : "准备好后，轻轻一扫即刻响起。";
           renderPlaceholder(panel, customHint);
           return;
         }
 
         var safeUrl = rawUrl.trim();
         if (mode === "audio" || mode === "video") {
-          renderMediaPlayer(panel, safeUrl, mode, vinylEl);
+          renderMediaPlayer(panel, safeUrl, mode, vinylEl, ticketStubEl);
         } else {
-          renderRedirect(panel, safeUrl, mode, vinylEl);
+          renderRedirect(panel, safeUrl, mode, entryType, vinylEl);
         }
       })
       .catch(function () {
