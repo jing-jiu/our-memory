@@ -149,6 +149,10 @@ def make_wax_seal(kind: str, track_id: str) -> str:
 
 def render_audio_html(item: dict, collection_title: str) -> str:
     tid = html.escape(item["id"])
+    idx = int(item["id"])
+    prev_id = f"{10 if idx == 1 else idx - 1:02d}"
+    next_id = f"{1 if idx == 10 else idx + 1:02d}"
+
     title = html.escape(item["title"])
     song = html.escape(item["song"])
     artist = html.escape(item["artist"])
@@ -171,7 +175,7 @@ def render_audio_html(item: dict, collection_title: str) -> str:
   <title>TRACK {tid} · {title} | {col_title}</title>
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
-<body class="theme-audio" data-id="{tid}" data-type="music">
+<body class="theme-audio" data-id="{tid}" data-type="music" data-prev="../{prev_id}/" data-next="../{next_id}/">
   <main class="audio-card-frame" aria-label="音乐收藏卡 TRACK {tid}">
     <div class="brand-bar">OUR MUSIC MEMORY</div>
 
@@ -203,34 +207,25 @@ def render_audio_html(item: dict, collection_title: str) -> str:
       </div>
 
       <div id="ticket-stub" class="ticket-stub">
-        <div class="ticket-grid">
-          <div class="ticket-left">
-            <div class="ticket-head">
-              <span class="bgm-badge" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="#FFF9F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#FFF9F5"/><circle cx="18" cy="16" r="3" fill="#FFF9F5"/></svg>
-              </span>
-              <span class="ticket-label">这段记忆的 BGM</span>
-            </div>
-            <div class="ticket-rule" aria-hidden="true"><i></i><span></span><i></i></div>
-            <p id="card-song" class="card-song">《{song}》</p>
-            <p id="card-artist" class="card-artist">{artist}</p>
-            <div class="transport-bar" aria-hidden="true">
-              <div class="progress-track"><span class="progress-dot"></span></div>
-              <div class="transport-icons">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="2.5" height="14"/><polygon points="19,5 8,12 19,19"/></svg>
-                <span class="transport-play-circle">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="#FFF9F5"><polygon points="7,4 20,12 7,20"/></svg>
-                </span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,5 16,12 5,19"/><rect x="17.5" y="5" width="2.5" height="14"/></svg>
-              </div>
-            </div>
+        <div class="ticket-header-block">
+          <div class="ticket-head">
+            <span class="bgm-badge" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="#FFF9F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#FFF9F5"/><circle cx="18" cy="16" r="3" fill="#FFF9F5"/></svg>
+            </span>
+            <span class="ticket-label">这段记忆的 BGM</span>
           </div>
+          <div class="ticket-rule" aria-hidden="true"><i></i><span></span><i></i></div>
+          <p id="card-song" class="card-song">《{song}》</p>
+          <p id="card-artist" class="card-artist">{artist}</p>
+        </div>
 
-          <div class="ticket-right">
-            <div id="state-panel" class="stamp-status-box" aria-live="polite">
-              <p class="status-lead">这段回忆正在准备中。</p>
-              <p class="status-note">准备好后，轻轻一扫即刻响起。</p>
-            </div>
+        <div id="state-panel" class="ticket-player-zone" aria-live="polite">
+          <p class="status-lead">这段回忆正在准备中。</p>
+          <p class="status-note">准备好后，轻轻一扫即刻响起。</p>
+          <div class="ticket-track-nav">
+            <a class="ticket-skip-link" href="../{prev_id}/" aria-label="上一首">‹ 上一首</a>
+            <span class="ticket-skip-dot" aria-hidden="true">♡</span>
+            <a class="ticket-skip-link" href="../{next_id}/" aria-label="下一首">下一首 ›</a>
           </div>
         </div>
       </div>
@@ -319,8 +314,8 @@ def render_video_html(item: dict, collection_title: str) -> str:
       <div class="v-viewport-wrap">
         <span id="reel-badge" class="v-reel-badge" hidden></span>
         <div id="state-panel" class="v-viewport" aria-live="polite">
-          <div class="v-play-ring" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 20,12 8,19"/></svg>
+          <div class="v-empty-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#852828" stroke-width="1.6"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4" stroke="#852828" stroke-width="1.3" opacity="0.65"/><path d="M12 10.6c-.9-1.2-2.6-.9-2.4.7.2 1.2 2.4 2.7 2.4 2.7s2.2-1.5 2.4-2.7c.2-1.6-1.5-1.9-2.4-.7z" fill="#852828"/></svg>
           </div>
           <p class="status-lead">这段回忆正在准备中。</p>
           <p class="status-note">{fallback_note}</p>
