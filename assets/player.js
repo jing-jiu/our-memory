@@ -266,7 +266,10 @@
     container.className = "real-audio-player";
 
     var audioEl = document.createElement("audio");
-    audioEl.preload = "metadata";
+    audioEl.preload = "auto";
+    audioEl.autoplay = true;
+    audioEl.setAttribute("playsinline", "");
+    audioEl.setAttribute("webkit-playsinline", "");
     audioEl.src = url;
 
     var scrubberWrap = document.createElement("div");
@@ -383,11 +386,59 @@
       if (vinylEl) vinylEl.classList.remove("is-spinning");
     });
 
+    var hintEl = document.createElement("p");
+    hintEl.className = "autoplay-hint";
+    hintEl.hidden = true;
+    hintEl.textContent = "轻触页面任意位置，即刻开始播放 ♡";
+
     container.appendChild(audioEl);
     container.appendChild(scrubberWrap);
     container.appendChild(transport);
+    container.appendChild(hintEl);
     container.appendChild(directLink);
     panel.appendChild(container);
+
+    var unlockAttached = false;
+    function detachUnlock() {
+      if (!unlockAttached) return;
+      unlockAttached = false;
+      document.removeEventListener("touchstart", onFirstGesture);
+      document.removeEventListener("click", onFirstGesture);
+    }
+    function onFirstGesture(e) {
+      if (e && e.target === playBtn) return;
+      if (audioEl.paused) {
+        var gp = audioEl.play();
+        if (gp && typeof gp.then === "function") {
+          gp.then(function () {
+            hintEl.hidden = true;
+            detachUnlock();
+          }).catch(function () {});
+        }
+      } else {
+        hintEl.hidden = true;
+        detachUnlock();
+      }
+    }
+
+    // Attempt autoplay immediately on load
+    var autoPromise = audioEl.play();
+    if (autoPromise && typeof autoPromise.then === "function") {
+      autoPromise.then(function () {
+        hintEl.hidden = true;
+      }).catch(function () {
+        // Mobile Safari / WeChat blocked unmuted autoplay -> unlock on very first tap
+        hintEl.hidden = false;
+        unlockAttached = true;
+        document.addEventListener("touchstart", onFirstGesture, { passive: true });
+        document.addEventListener("click", onFirstGesture, { passive: true });
+      });
+    }
+
+    audioEl.addEventListener("play", function () {
+      hintEl.hidden = true;
+      detachUnlock();
+    });
   }
 
   function resolveVideoClips(item) {
@@ -633,7 +684,42 @@
     });
   }
 
+  function initFontGate() {
+    var htmlEl = document.documentElement;
+    var loader = document.getElementById("font-loader");
+    var revealed = false;
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      if (htmlEl && htmlEl.classList) {
+        htmlEl.classList.remove("is-font-loading");
+      }
+      if (loader) {
+        loader.classList.add("is-hidden");
+        window.setTimeout(function () {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 380);
+      }
+    }
+
+    // Safety timeout so weak networks never get trapped on loading
+    window.setTimeout(reveal, 4000);
+
+    if (document.fonts && typeof document.fonts.load === "function") {
+      document.fonts.load('400 28px "OurHandScript"')
+        .then(function () {
+          return document.fonts.ready;
+        })
+        .then(reveal)
+        .catch(reveal);
+    } else {
+      reveal();
+    }
+  }
+
   function initAll() {
+    initFontGate();
     hydrateEntry();
     initEasterEgg();
   }

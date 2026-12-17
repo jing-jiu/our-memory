@@ -166,16 +166,21 @@ def render_audio_html(item: dict, collection_title: str) -> str:
     alt_text = "翻开生日故事书" if tid == "10" else "切换至视频页"
 
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="is-font-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="our-memory-root" content="../../">
   <title>TRACK {tid} · {title} | {col_title}</title>
+  <link rel="preload" href="../../assets/hand-script.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="theme-audio" data-id="{tid}" data-type="music" data-prev="../{prev_id}/" data-next="../{next_id}/">
+  <div id="font-loader" class="font-loader" role="status" aria-live="polite" aria-label="正在加载">
+    <div class="font-loader-disc" aria-hidden="true"><span></span></div>
+    <p class="font-loader-text">正在展开这份回忆…</p>
+  </div>
   <main class="audio-card-frame" aria-label="音乐收藏卡 TRACK {tid}">
     <div class="brand-bar">OUR MUSIC MEMORY</div>
 
@@ -281,16 +286,21 @@ def render_video_html(item: dict, collection_title: str) -> str:
   </div>"""
 
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="is-font-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="our-memory-root" content="../../">
   <title>{tag_text} · {title} | {col_title}</title>
+  <link rel="preload" href="../../assets/hand-script.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="theme-video" data-id="{tid}" data-type="video" data-song-plain="true">
+  <div id="font-loader" class="font-loader" role="status" aria-live="polite" aria-label="正在加载">
+    <div class="font-loader-disc" aria-hidden="true"><span></span></div>
+    <p class="font-loader-text">正在展开这份回忆…</p>
+  </div>
   <main class="video-card-frame" aria-label="影像页面 {tag_text}">
     <header class="v-brand-header">
       <div class="v-brand-tilt">

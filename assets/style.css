@@ -11,7 +11,7 @@
   src: url("./hand-script.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 :root {
@@ -1492,4 +1492,80 @@ body.theme-archive {
   color: #7D1B1F;
   font-weight: 600;
   box-shadow: 0 3px 10px rgba(132, 24, 47, 0.13);
+}
+
+/* ==========================================================================
+   FONT LOADING GATE (Hide UI until OurHandScript artistic font is ready)
+   ========================================================================== */
+
+html.is-font-loading .audio-card-frame,
+html.is-font-loading .video-card-frame {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.audio-card-frame,
+.video-card-frame {
+  transition: opacity 0.36s ease;
+}
+
+.font-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: radial-gradient(circle at 50% 42%, #FFF9F3 0%, #F7EAE4 65%, #F0DDD8 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  opacity: 1;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.theme-video .font-loader {
+  background: radial-gradient(circle at 50% 42%, #FDF6ED 0%, #F6EAD9 68%, #EEE0CC 100%);
+}
+
+.font-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.font-loader-disc {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #84182F 0deg, #A9304B 90deg, #6B1124 180deg, #B93C56 270deg, #84182F 360deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(102, 20, 38, 0.22);
+  animation: slowSpin 2.6s linear infinite;
+}
+
+.font-loader-disc span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFF9F3;
+  border: 2px solid #D99AA5;
+}
+
+.font-loader-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  color: #7D2736;
+}
+
+.autoplay-hint {
+  margin: 2px 0 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--wine-soft);
+  letter-spacing: 0.04em;
 }
