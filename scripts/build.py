@@ -159,9 +159,9 @@ def render_audio_html(item: dict, collection_title: str) -> str:
     col_title = html.escape(collection_title)
 
     letter_note = (
-        "愿你健康、开心、被爱包围，也愿我们一直这样，一起生活、一起旅行、一起变老 ♡"
+        "愿你健康、开心、被爱包围，<br>也愿我们一直这样，一起生活、一起旅行、一起变老 ♡"
         if tid == "10"
-        else f"把这首《{song}》和这一刻的心动，一起封存进我们的专属音乐收藏卡里 ♡"
+        else f"把这首《{song}》和这一刻的心动，<br>一起封存进我们的专属音乐收藏卡里 ♡"
     )
     alt_text = "翻开生日故事书" if tid == "10" else "切换至视频页"
 
@@ -190,15 +190,11 @@ def render_audio_html(item: dict, collection_title: str) -> str:
     </div>
 
     <section class="audio-letter-zone">
-      {HEARTS_SVG}
       <div class="letter-title-wrap">
+        {HEARTS_SVG}
         <h1 id="card-title" class="hand-art-title">{title}</h1>
       </div>
       <p class="audio-letter-copy">{letter_note}</p>
-      <div class="mini-polaroid" aria-hidden="true">
-        <div class="mini-polaroid-art"></div>
-        <span class="mini-polaroid-heart">♡</span>
-      </div>
     </section>
 
     <section class="ticket-stage">

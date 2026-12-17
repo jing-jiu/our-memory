@@ -61,14 +61,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  margin: 2px auto 8px;
+  padding: 0 40px;
+  margin: 0 auto 4px;
   color: var(--wine);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   position: relative;
   z-index: 3;
@@ -151,18 +152,19 @@ body.theme-audio {
 .audio-card-frame {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 430px;
   min-height: 100vh;
   min-height: 100dvh;
   background-color: #FCF0EC;
   background-image: url("./audio-bg.jpg");
-  background-size: cover;
+  background-size: 100% 100%;
   background-position: center bottom;
   background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 18px 18px 22px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 16px 16px 20px;
   box-shadow: 0 18px 50px rgba(72, 16, 28, 0.18);
   overflow: hidden;
 }
@@ -170,22 +172,12 @@ body.theme-audio {
 .audio-letter-zone {
   position: relative;
   z-index: 3;
-  padding: 2px 12px 14px 48px;
+  padding: 14px 12px 10px 24px;
   text-align: center;
-  min-height: 158px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-}
-
-.letter-hearts {
-  position: absolute;
-  top: -10px;
-  right: 82px;
-  width: 44px;
-  height: 36px;
-  pointer-events: none;
 }
 
 .letter-title-wrap {
@@ -195,91 +187,60 @@ body.theme-audio {
   transform: rotate(-2deg);
 }
 
+.letter-hearts {
+  position: absolute;
+  top: -22px;
+  right: -26px;
+  width: 40px;
+  height: 32px;
+  pointer-events: none;
+}
+
 .hand-art-title {
   margin: 0;
   font-family: var(--hand);
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--wine-dark);
-  line-height: 1.32;
+  line-height: 1.3;
   display: inline;
-  background: linear-gradient(180deg, transparent 52%, var(--highlight-yellow) 52%, var(--highlight-yellow) 90%, transparent 90%);
+  background: linear-gradient(180deg, transparent 54%, var(--highlight-yellow) 54%, var(--highlight-yellow) 90%, transparent 90%);
   padding: 0 8px;
 }
 
 .audio-letter-copy {
   margin: 6px 0 0;
   font-family: var(--hand);
-  font-size: 19px;
-  line-height: 1.65;
+  font-size: 18.5px;
+  line-height: 1.72;
   color: #521A26;
-  letter-spacing: 0.05em;
-  max-width: 248px;
-}
-
-.mini-polaroid {
-  position: absolute;
-  right: -2px;
-  bottom: 4px;
-  width: 68px;
-  padding: 5px 5px 14px;
-  background: #FFFDFB;
-  box-shadow: 0 6px 14px rgba(72, 16, 28, 0.16);
-  transform: rotate(-10deg);
-  pointer-events: none;
-}
-
-.mini-polaroid-art {
-  width: 100%;
-  height: 46px;
-  background: linear-gradient(160deg, #F6C5BD 0%, #D99EB4 45%, #8C7CA8 78%, #63557F 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.mini-polaroid-art::after {
-  content: "";
-  position: absolute;
-  left: -6px;
-  right: -6px;
-  bottom: -4px;
-  height: 22px;
-  background: linear-gradient(180deg, rgba(114, 96, 138, 0.7), rgba(74, 58, 96, 0.95));
-  clip-path: polygon(0 70%, 28% 25%, 52% 60%, 78% 15%, 100% 65%, 100% 100%, 0 100%);
-}
-
-.mini-polaroid-heart {
-  position: absolute;
-  right: 5px;
-  bottom: 2px;
-  font-size: 9px;
-  color: var(--wine);
-  line-height: 1;
+  letter-spacing: 0.04em;
+  max-width: 288px;
 }
 
 /* Ticket Stub + Peeking Burgundy Vinyl */
 .ticket-stage {
   position: relative;
   z-index: 4;
-  margin: 6px 0 10px;
-  padding-left: 30px;
+  margin: 10px 4px 10px;
+  padding-left: 44px;
 }
 
 .vinyl-peek {
   position: absolute;
-  left: -26px;
+  left: -18px;
   top: 50%;
   transform: translateY(-50%);
-  width: 152px;
-  height: 152px;
+  width: 138px;
+  height: 138px;
   z-index: 1;
   pointer-events: none;
 }
 
 .vinyl-svg {
-  width: 152px;
-  height: 152px;
+  width: 138px;
+  height: 138px;
   display: block;
   filter: drop-shadow(0 8px 16px rgba(82, 10, 25, 0.34));
 }
@@ -563,12 +524,13 @@ body.theme-audio {
 .audio-bottom-spacer {
   position: relative;
   z-index: 3;
-  min-height: 118px;
+  margin-top: auto;
+  min-height: 132px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding-top: 72px;
+  padding-top: 96px;
 }
 
 .footer-pill {
