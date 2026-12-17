@@ -12,10 +12,22 @@
       "song": "今天你要嫁给我",
       "artist": "陶喆、蔡依林",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E4%BB%8A%E5%A4%A9%E4%BD%A0%E8%A6%81%E5%AB%81%E7%BB%99%E6%88%91.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E9%A2%86%E8%AF%811.mov",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "领证瞬间 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E9%A2%86%E8%AF%811.mov",
+          "mode": "video"
+        },
+        {
+          "title": "领证瞬间 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E9%A2%86%E8%AF%812.MOV",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "02",
@@ -23,10 +35,42 @@
       "song": "小幸运",
       "artist": "田馥甄",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E5%B0%8F%E5%B9%B8%E8%BF%90.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B11.mov",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "漂亮新娘 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B11.mov",
+          "mode": "video"
+        },
+        {
+          "title": "漂亮新娘 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B12.mov",
+          "mode": "video"
+        },
+        {
+          "title": "漂亮新娘 3",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B13.mov",
+          "mode": "video"
+        },
+        {
+          "title": "漂亮新娘 4",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B14.mov",
+          "mode": "video"
+        },
+        {
+          "title": "漂亮新娘 5",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B15.mov",
+          "mode": "video"
+        },
+        {
+          "title": "漂亮新娘 6",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B15(1).mov",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "03",
@@ -34,10 +78,22 @@
       "song": "有点甜",
       "artist": "汪苏泷、By2",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E6%9C%89%E7%82%B9%E7%94%9C.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E8%A2%AB%E6%B1%82%E5%A9%9A.MOV",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "被求婚啦",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E8%A2%AB%E6%B1%82%E5%A9%9A.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "求婚瞬间",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E6%B1%82%E5%A9%9A.MOV",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "04",
@@ -45,10 +101,37 @@
       "song": "给你一瓶魔法药水",
       "artist": "告五人",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E7%BB%99%E4%BD%A0%E4%B8%80%E7%93%B6%E9%AD%94%E6%B3%95%E8%8D%AF%E6%B0%B4.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B16.mov",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "拍摄花絮 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B16.mov",
+          "mode": "video"
+        },
+        {
+          "title": "拍摄花絮 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B17.mov",
+          "mode": "video"
+        },
+        {
+          "title": "拍摄花絮 3",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B18.mov",
+          "mode": "video"
+        },
+        {
+          "title": "拍摄花絮 4",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B19.mov",
+          "mode": "video"
+        },
+        {
+          "title": "拍摄花絮 5",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A9%9A%E7%BA%B110.mov",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "05",
@@ -56,10 +139,22 @@
       "song": "小美满",
       "artist": "周深",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E5%B0%8F%E7%BE%8E%E6%BB%A1.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A4%A9%E7%AB%BA%E5%B1%B11.MOV",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "山里快乐时刻 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A4%A9%E7%AB%BA%E5%B1%B11.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "山里快乐时刻 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A4%A9%E7%AB%BA%E5%B1%B12.MOV",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "06",
@@ -67,10 +162,22 @@
       "song": "好想好想",
       "artist": "古巨基",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E5%A5%BD%E6%83%B3%E5%A5%BD%E6%83%B3.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A4%A9%E7%AB%BA%E5%B1%B13.MOV",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "天竺山小分队 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A4%A9%E7%AB%BA%E5%B1%B13.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "天竺山小分队 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%A4%A9%E7%AB%BA%E5%B1%B14.MOV",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "07",
@@ -78,10 +185,32 @@
       "song": "星晴",
       "artist": "周杰伦",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E6%98%9F%E6%99%B4.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF1.mov",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "川西雪山 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF1.mov",
+          "mode": "video"
+        },
+        {
+          "title": "川西雪山 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF2.mov",
+          "mode": "video"
+        },
+        {
+          "title": "川西雪山 3",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF3.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "川西雪山 4",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF3(1).mov",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "08",
@@ -89,10 +218,32 @@
       "song": "陪你度过漫长岁月",
       "artist": "陈奕迅",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E9%99%AA%E4%BD%A0%E5%BA%A6%E8%BF%87%E6%BC%AB%E9%95%BF%E5%B2%81%E6%9C%88.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF4.MOV",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "川西冒险 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF4.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "川西冒险 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF5.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "川西冒险 3",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF6.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "川西冒险 4",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E5%B7%9D%E8%A5%BF7.MOV",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "09",
@@ -100,10 +251,27 @@
       "song": "快乐崇拜",
       "artist": "潘玮柏、张韶涵",
       "musicUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/audio/%E5%BF%AB%E4%B9%90%E5%B4%87%E6%8B%9C.flac",
-      "videoUrl": null,
+      "videoUrl": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E6%8C%89%E6%91%A91.MOV",
       "musicMode": "audio",
-      "videoMode": "redirect",
-      "enabled": true
+      "videoMode": "video",
+      "enabled": true,
+      "videos": [
+        {
+          "title": "放松日常 1",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E6%8C%89%E6%91%A91.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "放松日常 2",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E6%8C%89%E6%91%A92.MOV",
+          "mode": "video"
+        },
+        {
+          "title": "放松日常 3",
+          "url": "https://our-memory-1303824641.cos.ap-chengdu.myqcloud.com/video/video/%E6%8C%89%E6%91%A93.MOV",
+          "mode": "video"
+        }
+      ]
     },
     {
       "id": "10",
