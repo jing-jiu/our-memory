@@ -403,6 +403,7 @@
       if (!unlockAttached) return;
       unlockAttached = false;
       document.removeEventListener("touchstart", onFirstGesture);
+      document.removeEventListener("pointerdown", onFirstGesture);
       document.removeEventListener("click", onFirstGesture);
     }
     function onFirstGesture(e) {
@@ -421,18 +422,55 @@
       }
     }
 
-    // Attempt autoplay immediately on load
-    var autoPromise = audioEl.play();
-    if (autoPromise && typeof autoPromise.then === "function") {
-      autoPromise.then(function () {
+    function tryAutoplay() {
+      if (!audioEl.paused) {
         hintEl.hidden = true;
-      }).catch(function () {
-        // Mobile Safari / WeChat blocked unmuted autoplay -> unlock on very first tap
-        hintEl.hidden = false;
-        unlockAttached = true;
-        document.addEventListener("touchstart", onFirstGesture, { passive: true });
-        document.addEventListener("click", onFirstGesture, { passive: true });
-      });
+        detachUnlock();
+        return;
+      }
+      var autoPromise = audioEl.play();
+      if (autoPromise && typeof autoPromise.then === "function") {
+        autoPromise.then(function () {
+          hintEl.hidden = true;
+          detachUnlock();
+        }).catch(function () {
+          // Safari / Chrome system policy blocked unmuted autoplay -> unlock on first touch
+          hintEl.hidden = false;
+          if (!unlockAttached) {
+            unlockAttached = true;
+            document.addEventListener("touchstart", onFirstGesture, { passive: true });
+            document.addEventListener("pointerdown", onFirstGesture, { passive: true });
+            document.addEventListener("click", onFirstGesture, { passive: true });
+          }
+        });
+      }
+    }
+
+    // 1) Immediate autoplay attempt + retry once audio buffer is ready
+    tryAutoplay();
+    audioEl.addEventListener("canplay", function onCanPlay() {
+      audioEl.removeEventListener("canplay", onCanPlay);
+      if (audioEl.paused) tryAutoplay();
+    });
+
+    // 2) WeChat built-in browser true zero-tap autoplay via WeixinJSBridgeReady
+    function tryWechatAutoplay() {
+      try {
+        if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
+          window.WeixinJSBridge.invoke("getNetworkType", {}, function () {
+            tryAutoplay();
+          });
+        } else {
+          tryAutoplay();
+        }
+      } catch (_) {
+        tryAutoplay();
+      }
+    }
+    if (window.WeixinJSBridge) {
+      tryWechatAutoplay();
+    } else {
+      document.addEventListener("WeixinJSBridgeReady", tryWechatAutoplay, false);
     }
 
     audioEl.addEventListener("play", function () {
