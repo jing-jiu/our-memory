@@ -316,13 +316,17 @@ def render_video_html(item: dict, collection_title: str) -> str:
     </header>
 
     <section class="v-player-stage">
-      <div id="state-panel" class="v-viewport" aria-live="polite">
-        <div class="v-play-ring" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 20,12 8,19"/></svg>
-        </div>
-        <p class="status-lead">这段回忆正在准备中。</p>
-        <p class="status-note">{fallback_note}</p>
-      </div>{egg_trigger_html}
+      <div class="v-viewport-wrap">
+        <span id="reel-badge" class="v-reel-badge" hidden></span>
+        <div id="state-panel" class="v-viewport" aria-live="polite">
+          <div class="v-play-ring" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 20,12 8,19"/></svg>
+          </div>
+          <p class="status-lead">这段回忆正在准备中。</p>
+          <p class="status-note">{fallback_note}</p>
+        </div>{egg_trigger_html}
+      </div>
+      <div id="reel-tabs" class="v-reel-tabs" role="tablist" aria-label="选择影像片段" hidden></div>
     </section>
 
     <div class="v-location-row">
@@ -335,7 +339,7 @@ def render_video_html(item: dict, collection_title: str) -> str:
     </div>
 
     <section class="v-quote-block">
-      <p class="v-quote-script">{quote_l1}<br>{quote_l2}</p>
+      <p id="card-quote" class="v-quote-script">{quote_l1}<br>{quote_l2}</p>
       {CURVE_UNDERLINE_SVG}
     </section>
 

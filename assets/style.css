@@ -1361,3 +1361,84 @@ body.theme-archive {
   color: #7D1B1F;
   letter-spacing: 0.08em;
 }
+
+/* ==========================================================================
+   MULTI-VIDEO REEL BADGE & PILL SWITCHER (video/01..10 when videos.length >= 2)
+   ========================================================================== */
+
+.v-viewport-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.v-reel-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(54, 42, 36, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 248, 240, 0.34);
+  font-family: var(--serif);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: #FFFDFB;
+  pointer-events: none;
+  line-height: 1.3;
+}
+
+.v-reel-badge[hidden],
+.v-reel-tabs[hidden] {
+  display: none !important;
+}
+
+.v-reel-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.v-reel-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.v-reel-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(252, 244, 232, 0.9);
+  border: 1px solid rgba(178, 136, 108, 0.5);
+  color: #7A4636;
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.v-reel-tab:hover {
+  border-color: rgba(156, 46, 57, 0.65);
+  color: #7D1B1F;
+}
+
+.v-reel-tab.is-active {
+  background: rgba(244, 210, 208, 0.88);
+  border-color: #9C2E39;
+  color: #7D1B1F;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(132, 24, 47, 0.13);
+}

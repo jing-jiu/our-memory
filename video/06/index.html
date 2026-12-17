@@ -28,13 +28,17 @@
     </header>
 
     <section class="v-player-stage">
-      <div id="state-panel" class="v-viewport" aria-live="polite">
-        <div class="v-play-ring" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 20,12 8,19"/></svg>
+      <div class="v-viewport-wrap">
+        <span id="reel-badge" class="v-reel-badge" hidden></span>
+        <div id="state-panel" class="v-viewport" aria-live="polite">
+          <div class="v-play-ring" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 20,12 8,19"/></svg>
+          </div>
+          <p class="status-lead">这段回忆正在准备中。</p>
+          <p class="status-note">准备好后，轻触播放即可重温这一刻。</p>
         </div>
-        <p class="status-lead">这段回忆正在准备中。</p>
-        <p class="status-note">准备好后，轻触播放即可重温这一刻。</p>
       </div>
+      <div id="reel-tabs" class="v-reel-tabs" role="tablist" aria-label="选择影像片段" hidden></div>
     </section>
 
     <div class="v-location-row">
@@ -50,7 +54,7 @@
     </div>
 
     <section class="v-quote-block">
-      <p class="v-quote-script">有些风景会慢慢模糊，<br>但和你一起走过的路，我一直记得。</p>
+      <p id="card-quote" class="v-quote-script">有些风景会慢慢模糊，<br>但和你一起走过的路，我一直记得。</p>
       <svg class="v-curve-underline" viewBox="0 0 160 14" aria-hidden="true">
   <path d="M12,11 C54,3 108,2 148,7" fill="none" stroke="#B04842" stroke-width="1.25" stroke-linecap="round" opacity="0.78"/>
 </svg>

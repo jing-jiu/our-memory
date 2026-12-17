@@ -61,6 +61,27 @@ def validate() -> list[str]:
                     if parsed.scheme != "https" or not parsed.netloc:
                         errors.append(f"Item {tid}: {url_field} must be a valid HTTPS URL, got {val!r}")
 
+        videos = item.get("videos")
+        if videos is not None:
+            if not isinstance(videos, list):
+                errors.append(f"Item {tid}: 'videos' must be a list when provided")
+            else:
+                for v_idx, clip in enumerate(videos, start=1):
+                    if not isinstance(clip, dict):
+                        errors.append(f"Item {tid}: videos[{v_idx}] must be an object")
+                        continue
+                    c_mode = clip.get("mode", "redirect")
+                    if c_mode not in ALLOWED_MODES:
+                        errors.append(f"Item {tid}: videos[{v_idx}] invalid mode={c_mode!r}")
+                    c_url = clip.get("url")
+                    if c_url is not None:
+                        if not isinstance(c_url, str):
+                            errors.append(f"Item {tid}: videos[{v_idx}].url must be null or HTTPS string")
+                        else:
+                            parsed = urlparse(c_url.strip())
+                            if parsed.scheme != "https" or not parsed.netloc:
+                                errors.append(f"Item {tid}: videos[{v_idx}].url must be a valid HTTPS URL, got {c_url!r}")
+
         for entry_type in ("music", "video"):
             page_path = ROOT / entry_type / str(tid) / "index.html"
             if not page_path.exists():
