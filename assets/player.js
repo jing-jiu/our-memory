@@ -313,9 +313,44 @@
       });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", hydrateEntry);
-  } else {
+  function initEasterEgg() {
+    var trigger = document.getElementById("egg-trigger");
+    var modal = document.getElementById("egg-modal");
+    var closeBtn = document.getElementById("egg-close");
+    if (!trigger || !modal) return;
+
+    function openModal() {
+      modal.hidden = false;
+      window.requestAnimationFrame(function () {
+        modal.classList.add("is-open");
+      });
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      window.setTimeout(function () {
+        modal.hidden = true;
+      }, 220);
+    }
+
+    trigger.addEventListener("click", openModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+  }
+
+  function initAll() {
     hydrateEntry();
+    initEasterEgg();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
   }
 })();

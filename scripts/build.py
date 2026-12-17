@@ -82,6 +82,27 @@ LOCATION_PIN_SVG = """<svg class="v-pin-svg" viewBox="0 0 20 24" aria-hidden="tr
   <circle cx="10" cy="9.2" r="2.7" fill="#F8EFE3"/>
 </svg>"""
 
+EASTER_EGG_SVG = """<svg class="v-egg-svg" viewBox="0 0 64 78" aria-hidden="true">
+  <defs>
+    <radialGradient id="eggShellGrad" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="52%" stop-color="#FCE4DE"/>
+      <stop offset="100%" stop-color="#EBBAB3"/>
+    </radialGradient>
+  </defs>
+  <path d="M53,12 L55,7 L57,12 L62,14 L57,16 L55,21 L53,16 L48,14 Z" fill="#D58A52" opacity="0.9"/>
+  <circle cx="11" cy="20" r="2.2" fill="#C95968" opacity="0.75"/>
+  <path d="M32,8 C19,8 9,27 9,46 C9,62 19,72 32,72 C45,72 55,62 55,46 C55,27 45,8 32,8 Z" fill="url(#eggShellGrad)" stroke="#9C313B" stroke-width="2"/>
+  <path d="M12,35 Q18,29 24,35 T36,35 T48,35 T53,34" fill="none" stroke="#B63C4B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10,51 Q21,57 32,51 T54,51" fill="none" stroke="#D59A6C" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32,41 C30,38 26,39 27,42.5 C28,45 32,48 32,48 C32,48 36,45 37,42.5 C38,39 34,38 32,41 Z" fill="#A52437"/>
+  <circle cx="21" cy="24" r="2" fill="#D58A52"/>
+  <circle cx="43" cy="24" r="2" fill="#D58A52"/>
+  <circle cx="32" cy="19" r="2.2" fill="#B63C4B"/>
+  <circle cx="22" cy="61" r="2" fill="#B63C4B" opacity="0.8"/>
+  <circle cx="42" cy="61" r="2" fill="#B63C4B" opacity="0.8"/>
+</svg>"""
+
 FOOTER_HEART_SVG = """<svg class="v-footer-heart" viewBox="0 0 24 22" aria-hidden="true">
   <path d="M12,8 C9,3 3,5 4,10 C5,14 12,19 12,19 C12,19 19,14 20,10 C21,5 15,3 12,8 Z" fill="none" stroke="#852828" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>"""
@@ -252,6 +273,22 @@ def render_video_html(item: dict, collection_title: str) -> str:
         else "准备好后，轻触播放即可重温这一刻。"
     )
 
+    egg_trigger_html = ""
+    egg_modal_html = ""
+    if tid == "10":
+        egg_trigger_html = f"""
+      <button id="egg-trigger" class="v-egg-btn" type="button" aria-label="点开生日彩蛋" aria-haspopup="dialog" aria-controls="egg-modal">
+        {EASTER_EGG_SVG}
+      </button>"""
+        egg_modal_html = """
+  <div id="egg-modal" class="v-egg-modal" role="dialog" aria-modal="true" aria-label="生日彩蛋" hidden>
+    <div class="v-egg-dialog">
+      <button id="egg-close" class="v-egg-close" type="button" aria-label="关闭彩蛋">✕</button>
+      <img class="v-egg-photo" src="../../assets/egg-cake.jpg" alt="小宝的蛋糕逃跑啦！给小宝的25岁生日" loading="lazy">
+      <p class="v-egg-caption">✦ 叮咚！发现一枚生日彩蛋 ✦</p>
+    </div>
+  </div>"""
+
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -285,7 +322,7 @@ def render_video_html(item: dict, collection_title: str) -> str:
         </div>
         <p class="status-lead">这段回忆正在准备中。</p>
         <p class="status-note">{fallback_note}</p>
-      </div>
+      </div>{egg_trigger_html}
     </section>
 
     <div class="v-location-row">
@@ -340,7 +377,7 @@ def render_video_html(item: dict, collection_title: str) -> str:
         <a href="../{next_id}/">下一段 ›</a>
       </nav>
     </footer>
-  </main>
+  </main>{egg_modal_html}
   <script src="../../assets/player.js" defer></script>
 </body>
 </html>
