@@ -256,16 +256,18 @@ def render_video_html(item: dict, collection_title: str) -> str:
     song = html.escape(item["song"])
     col_title = html.escape(collection_title)
 
-    tag_text = "STORY 10" if tid == "10" else f"VIDEO {tid}"
-    quote_l1 = "二十五岁的这一刻，" if tid == "10" else "有些风景会慢慢模糊，"
+    is_story = (tid == "10") or (item.get("videoMode") == "page")
+    tag_text = "STORY 10" if is_story else f"VIDEO {tid}"
+    headline_text = "翻开给你的25岁故事" if is_story else "这一刻，值得再看一次"
+    quote_l1 = "二十五岁的这一刻，" if is_story else "有些风景会慢慢模糊，"
     quote_l2 = (
         "把所有温柔与偏爱，都写进给你的故事里。"
-        if tid == "10"
+        if is_story
         else "但和你一起走过的路，我一直记得。"
     )
     fallback_note = (
-        "25岁专属交互式生日故事书正在装订中。"
-        if tid == "10"
+        "25岁专属交互式生日故事书已装订完成。"
+        if is_story
         else "准备好后，轻触播放即可重温这一刻。"
     )
 
@@ -284,6 +286,44 @@ def render_video_html(item: dict, collection_title: str) -> str:
       <p class="v-egg-caption">✦ 叮咚！发现一枚生日彩蛋 ✦</p>
     </div>
   </div>"""
+
+    if is_story:
+        stage_html = f"""    <section class="v-player-stage">
+      <div class="v-viewport-wrap">
+        <div id="state-panel" class="v-viewport is-storybook" aria-live="polite">
+          <p class="v-story-eyebrow">✦ 25 岁专属 · 纯水彩立体绘本 ✦</p>
+          <h2 class="v-story-title">《我想陪你过生日》</h2>
+          <div class="v-story-body">
+            <a class="v-story-qr-card" href="../../storybook/" target="_blank" rel="noopener noreferrer" aria-label="扫码或点击打开《我想陪你过生日》立体绘本">
+              <img class="v-story-qr-img" src="../../assets/storybook-qr.svg" alt="扫码打开《我想陪你过生日》立体绘本" width="108" height="108">
+              <span class="v-story-qr-cap">扫码打开绘本</span>
+            </a>
+            <div class="v-story-actions">
+              <p class="v-story-desc">把 25 岁的温柔画进立体绘本里，<br>轻点翻阅，或扫码在手机收藏。</p>
+              <a id="storybook-link" class="btn-primary v-story-cta" href="../../storybook/" target="_blank" rel="noopener noreferrer">
+                <span>翻开立体故事书</span>
+                <span class="v-story-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a id="storybook-url-link" class="v-story-url-link" href="../../storybook/" target="_blank" rel="noopener noreferrer">直接进入绘本网页 ↗</a>
+            </div>
+          </div>
+        </div>{egg_trigger_html}
+      </div>
+    </section>"""
+    else:
+        stage_html = f"""    <section class="v-player-stage">
+      <div class="v-viewport-wrap">
+        <span id="reel-badge" class="v-reel-badge" hidden></span>
+        <div id="state-panel" class="v-viewport" aria-live="polite">
+          <div class="v-empty-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#852828" stroke-width="1.6"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4" stroke="#852828" stroke-width="1.3" opacity="0.65"/><path d="M12 10.6c-.9-1.2-2.6-.9-2.4.7.2 1.2 2.4 2.7 2.4 2.7s2.2-1.5 2.4-2.7c.2-1.6-1.5-1.9-2.4-.7z" fill="#852828"/></svg>
+          </div>
+          <p class="status-lead">这段回忆正在准备中。</p>
+          <p class="status-note">{fallback_note}</p>
+        </div>{egg_trigger_html}
+      </div>
+      <div id="reel-tabs" class="v-reel-tabs" role="tablist" aria-label="选择影像片段" hidden></div>
+    </section>"""
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN" class="is-font-loading">
@@ -310,25 +350,13 @@ def render_video_html(item: dict, collection_title: str) -> str:
       <div class="v-headline-row">
         <span class="v-hairline v-hairline-l" aria-hidden="true"></span>
         <span class="v-star" aria-hidden="true">✦</span>
-        <h1 class="v-headline-script">这一刻，值得再看一次</h1>
+        <h1 class="v-headline-script">{headline_text}</h1>
         <span class="v-star" aria-hidden="true">✦</span>
         <span class="v-hairline v-hairline-r" aria-hidden="true"></span>
       </div>
     </header>
 
-    <section class="v-player-stage">
-      <div class="v-viewport-wrap">
-        <span id="reel-badge" class="v-reel-badge" hidden></span>
-        <div id="state-panel" class="v-viewport" aria-live="polite">
-          <div class="v-empty-emblem" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#852828" stroke-width="1.6"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4" stroke="#852828" stroke-width="1.3" opacity="0.65"/><path d="M12 10.6c-.9-1.2-2.6-.9-2.4.7.2 1.2 2.4 2.7 2.4 2.7s2.2-1.5 2.4-2.7c.2-1.6-1.5-1.9-2.4-.7z" fill="#852828"/></svg>
-          </div>
-          <p class="status-lead">这段回忆正在准备中。</p>
-          <p class="status-note">{fallback_note}</p>
-        </div>{egg_trigger_html}
-      </div>
-      <div id="reel-tabs" class="v-reel-tabs" role="tablist" aria-label="选择影像片段" hidden></div>
-    </section>
+{stage_html}
 
     <div class="v-location-row">
       <span class="v-hairline v-hairline-l" aria-hidden="true"></span>

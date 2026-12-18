@@ -26,7 +26,7 @@
       <div class="v-headline-row">
         <span class="v-hairline v-hairline-l" aria-hidden="true"></span>
         <span class="v-star" aria-hidden="true">✦</span>
-        <h1 class="v-headline-script">这一刻，值得再看一次</h1>
+        <h1 class="v-headline-script">翻开给你的25岁故事</h1>
         <span class="v-star" aria-hidden="true">✦</span>
         <span class="v-hairline v-hairline-r" aria-hidden="true"></span>
       </div>
@@ -34,13 +34,23 @@
 
     <section class="v-player-stage">
       <div class="v-viewport-wrap">
-        <span id="reel-badge" class="v-reel-badge" hidden></span>
-        <div id="state-panel" class="v-viewport" aria-live="polite">
-          <div class="v-empty-emblem" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#852828" stroke-width="1.6"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4" stroke="#852828" stroke-width="1.3" opacity="0.65"/><path d="M12 10.6c-.9-1.2-2.6-.9-2.4.7.2 1.2 2.4 2.7 2.4 2.7s2.2-1.5 2.4-2.7c.2-1.6-1.5-1.9-2.4-.7z" fill="#852828"/></svg>
+        <div id="state-panel" class="v-viewport is-storybook" aria-live="polite">
+          <p class="v-story-eyebrow">✦ 25 岁专属 · 纯水彩立体绘本 ✦</p>
+          <h2 class="v-story-title">《我想陪你过生日》</h2>
+          <div class="v-story-body">
+            <a class="v-story-qr-card" href="../../storybook/" target="_blank" rel="noopener noreferrer" aria-label="扫码或点击打开《我想陪你过生日》立体绘本">
+              <img class="v-story-qr-img" src="../../assets/storybook-qr.svg" alt="扫码打开《我想陪你过生日》立体绘本" width="108" height="108">
+              <span class="v-story-qr-cap">扫码打开绘本</span>
+            </a>
+            <div class="v-story-actions">
+              <p class="v-story-desc">把 25 岁的温柔画进立体绘本里，<br>轻点翻阅，或扫码在手机收藏。</p>
+              <a id="storybook-link" class="btn-primary v-story-cta" href="../../storybook/" target="_blank" rel="noopener noreferrer">
+                <span>翻开立体故事书</span>
+                <span class="v-story-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a id="storybook-url-link" class="v-story-url-link" href="../../storybook/" target="_blank" rel="noopener noreferrer">直接进入绘本网页 ↗</a>
+            </div>
           </div>
-          <p class="status-lead">这段回忆正在准备中。</p>
-          <p class="status-note">25岁专属交互式生日故事书正在装订中。</p>
         </div>
       <button id="egg-trigger" class="v-egg-btn" type="button" aria-label="点开生日彩蛋" aria-haspopup="dialog" aria-controls="egg-modal">
         <svg class="v-egg-svg" viewBox="0 0 64 78" aria-hidden="true">
@@ -65,7 +75,6 @@
 </svg>
       </button>
       </div>
-      <div id="reel-tabs" class="v-reel-tabs" role="tablist" aria-label="选择影像片段" hidden></div>
     </section>
 
     <div class="v-location-row">

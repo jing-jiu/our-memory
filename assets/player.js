@@ -637,6 +637,21 @@
         }
 
         if (entryType === "video") {
+          if (item.videoMode === "page") {
+            if (reelBadge) reelBadge.hidden = true;
+            if (reelTabs) reelTabs.hidden = true;
+            var storyBtn = document.getElementById("storybook-link");
+            var storyUrlLink = document.getElementById("storybook-url-link");
+            var storyQrCard = panel.querySelector(".v-story-qr-card");
+            if (item.videoUrl && isSafeHttpsUrl(item.videoUrl)) {
+              var safeStoryUrl = item.videoUrl.trim();
+              if (storyBtn) storyBtn.href = safeStoryUrl;
+              if (storyUrlLink) storyUrlLink.href = safeStoryUrl;
+              if (storyQrCard) storyQrCard.href = safeStoryUrl;
+            }
+            return;
+          }
+
           var clips = resolveVideoClips(item);
           if (clips.length === 0) {
             if (reelBadge) reelBadge.hidden = true;
@@ -688,6 +703,7 @@
       .catch(function () {
         if (reelBadge) reelBadge.hidden = true;
         if (reelTabs) reelTabs.hidden = true;
+        if (panel.classList.contains("is-storybook")) return;
         renderPlaceholder(panel, entryType, "配置加载稍慢，请刷新页面重试。", navLinks);
       });
   }
